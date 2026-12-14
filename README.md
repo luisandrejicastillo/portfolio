@@ -13,7 +13,7 @@ Portafolio web de desarrollo de software, análisis e ingeniería de datos. Pres
 
 ## Arquitectura
 
-La aplicación utiliza el App Router de Next.js. Las páginas viven en `app/`, los componentes reutilizables en `components/` y los datos de proyectos en `lib/data/projects.js`. Los recursos estáticos (imágenes, certificados, diagramas y CV) se sirven desde `public/`.
+La aplicación utiliza el App Router de Next.js. Las páginas viven en `app/`, los componentes reutilizables en `components/` y los datos de proyectos en `lib/data/projects.js`. Las imágenes, certificados y diagramas se sirven desde `public/`; el CV se descarga desde Google Drive mediante `NEXT_PUBLIC_CV_URL`.
 
 ```text
 app/
@@ -38,8 +38,11 @@ public/                Imágenes y otros recursos estáticos
 git clone <URL_DEL_REPOSITORIO>
 cd portfolio
 npm ci
+cp .env.example .env.local
 npm run dev
 ```
+
+Configura `NEXT_PUBLIC_CV_URL` en `.env.local` con el enlace compartido del PDF antes de ejecutar la aplicación. En Vercel, configura la misma variable para los entornos Preview y Production antes de compilar. Al tener el prefijo `NEXT_PUBLIC_`, la URL forma parte del JavaScript público del cliente y no debe usarse para guardar secretos.
 
 Abre [http://localhost:3000](http://localhost:3000). Para validar localmente antes de proponer cambios:
 
@@ -49,7 +52,7 @@ npm run build
 npm run start
 ```
 
-`npm run start` sirve la compilación de producción y requiere ejecutar `npm run build` primero. La aplicación no requiere variables de entorno en su configuración actual. Los archivos `.env*` están excluidos de Git; si en el futuro se agregan integraciones con secretos, deben configurarse en el entorno de despliegue y nunca versionarse.
+`npm run start` sirve la compilación de producción y requiere ejecutar `npm run build` primero. `.env.local` está excluido de Git; `.env.example` contiene solo la plantilla sin enlaces privados ni credenciales. Si en el futuro se agregan integraciones con secretos, deben configurarse en el entorno de despliegue y nunca versionarse.
 
 ## Flujo de Continuous Deployment
 

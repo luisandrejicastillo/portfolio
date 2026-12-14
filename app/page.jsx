@@ -28,7 +28,7 @@ export default function Home() {
                       {/* buttons and socials */}
                       <div className="flex flex-col xl:flex-row items-center gap-9">
                             <a
-                                href="/cv/Luis_Andre_Jimenez_CV.pdf"
+                                href={process.env.NEXT_PUBLIC_CV_URL}
                                 download
                             >
                                 <Button

@@ -65,7 +65,7 @@ const ProjectImageCarousel = ({ project }) => {
                             fill
                             className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                             sizes="(min-width: 1200px) 50vw, 100vw"
-                            priority={project.num === "01" && activeImage === 0}
+                            preload={project.num === "01" && activeImage === 0}
                         />
                     </motion.div>
                 </AnimatePresence>

@@ -12,6 +12,8 @@ const links = [
 ]
 
 const Nav = () => {
+    const pathname = usePathname();
+
     return (
         <nav className="flex gap-8">
             {links.map((link) => (
@@ -19,7 +21,7 @@ const Nav = () => {
                     key={link.name}
                     href={link.path}
                     className={
-                        `${usePathname() === link.path ? "text-[#F5D45D] border-b-2 border-[#2DAECC]" : ""}
+                        `${pathname === link.path ? "text-[#F5D45D] border-b-2 border-[#2DAECC]" : ""}
                         capitalize font-medium hover:text-[#8DE6F4] transition-all duration-250`
                     }
                 >

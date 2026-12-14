@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+  }
+  body {
+    @apply font-primary bg-primary text-white leading-loose;
+  }
+  .h1 {
+    @apply text-[48px] xl:text-[80px] leading-[1.1] font-semibold;
+  }
+  .h2 {
+    @apply text-[36px] xl:text-[48px] leading-[1.1] font-semibold;
+  }
+  .h3 {
+    @apply text-[20px] xl:text-[24px] leading-[1.1] font-semibold;
+  }
+
+  .text-outline {
+    -webkit-text-stroke: 1px #fff;
+  }
+
+  .text-outline-hover {
+    -webkit-text-stroke: 1px #F5D45D;
+  }
+
+  .case-study-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #34BDEB rgba(41, 154, 212, 0.12);
+  }
+
+  .case-study-scrollbar::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .case-study-scrollbar::-webkit-scrollbar-track {
+    background: rgba(41, 154, 212, 0.1);
+    border-radius: 999px;
+  }
+
+  .case-study-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #299AD4, #34BDEB);
+    border-radius: 999px;
+    border: 2px solid #181C24;
+  }
+
+  .case-study-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #34BDEB, #299AD4);
+  }
+}
+
+
+

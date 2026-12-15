@@ -17,6 +17,8 @@ const ProjectImageCarousel = ({ project }) => {
     const [activeImage, setActiveImage] = useState(0);
     const [lightboxIndex, setLightboxIndex] = useState(null);
     const hasMultipleImages = images.length > 1;
+    const isStockPro = project.id === "stockpro";
+    const isRetailAnalytics = project.id === "retail-sales-intelligence";
 
     useEffect(() => {
         setActiveImage(0);
@@ -61,9 +63,9 @@ const ProjectImageCarousel = ({ project }) => {
                     >
                         <Image
                             src={images[activeImage]}
-                            alt={`${project.title} - imagen ${activeImage + 1}`}
+                            alt={project.imageAlt ?? `${project.title} - imagen ${activeImage + 1}`}
                             fill
-                            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                            className={isRetailAnalytics ? "object-contain" : "object-cover transition-transform duration-700 group-hover:scale-[1.03]"}
                             sizes="(min-width: 1200px) 50vw, 100vw"
                             preload={project.num === "01" && activeImage === 0}
                         />
@@ -108,11 +110,11 @@ const ProjectImageCarousel = ({ project }) => {
             </div>
 
             {hasMultipleImages && (
-                <div className="absolute inset-y-0 left-3 right-3 z-20 hidden items-center justify-between opacity-0 transition-opacity duration-300 group-hover:flex group-hover:opacity-100">
+                <div className={`absolute inset-y-0 left-3 right-3 z-20 hidden items-center justify-between opacity-0 transition-opacity duration-300 group-hover:flex group-hover:opacity-100 ${isStockPro ? "pointer-events-none" : ""}`}>
                     <button
                         type="button"
                         aria-label="Imagen anterior"
-                        className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#34BDEB]/35 bg-primary/75 text-white backdrop-blur transition-all duration-300 hover:border-[#F5D45D]/55 hover:text-[#F5D45D]"
+                        className={`flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#34BDEB]/35 bg-primary/75 text-white backdrop-blur transition-all duration-300 hover:border-[#F5D45D]/55 hover:text-[#F5D45D] ${isStockPro ? "pointer-events-auto" : ""}`}
                         onClick={(event) => {
                             event.stopPropagation();
                             goToPrevious();
@@ -123,7 +125,7 @@ const ProjectImageCarousel = ({ project }) => {
                     <button
                         type="button"
                         aria-label="Imagen siguiente"
-                        className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#34BDEB]/35 bg-primary/75 text-white backdrop-blur transition-all duration-300 hover:border-[#F5D45D]/55 hover:text-[#F5D45D]"
+                        className={`flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#34BDEB]/35 bg-primary/75 text-white backdrop-blur transition-all duration-300 hover:border-[#F5D45D]/55 hover:text-[#F5D45D] ${isStockPro ? "pointer-events-auto" : ""}`}
                         onClick={(event) => {
                             event.stopPropagation();
                             goToNext();
@@ -258,7 +260,7 @@ const ImageLightbox = ({ project, images, activeIndex, onClose, onChange }) => {
                                 >
                                     <Image
                                         src={images[activeIndex]}
-                                        alt={`${project.title} - imagen ampliada ${activeIndex + 1}`}
+                                        alt={project.imageAlt ? `Vista ampliada: ${project.imageAlt}` : `${project.title} - imagen ampliada ${activeIndex + 1}`}
                                         fill
                                         className="object-contain"
                                         sizes="100vw"
